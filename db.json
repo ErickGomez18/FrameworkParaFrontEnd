@@ -1,0 +1,14 @@
+{
+  "productos": [
+    {
+      "nombre": "Brownie",
+      "precio": 80,
+      "id": 3
+    },
+    {
+      "nombre": "Pay",
+      "precio": "40",
+      "id": 4
+    }
+  ]
+}

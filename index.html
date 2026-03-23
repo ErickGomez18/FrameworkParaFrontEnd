@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Productos</title>
+</head>
+<body>
+
+<h1>Productos</h1>
+
+<form id="form">
+    <input type="text" id="nombre" placeholder="Nombre" required>
+    <input type="number" id="precio" placeholder="Precio" required>
+    <button type="submit">Agregar</button>
+</form>
+
+<ul id="lista"></ul>
+
+<script>
+const API = "http://localhost:3000/productos";
+const lista = document.getElementById("lista");
+const form = document.getElementById("form");
+
+// Obtener datos
+async function obtener() {
+    const res = await fetch(API);
+    const data = await res.json();
+
+    lista.innerHTML = "";
+    data.forEach(p => {
+        lista.innerHTML += `
+            <li>
+                ${p.nombre} - $${p.precio}
+                <button onclick="eliminar(${p.id})">❌</button>
+            </li>
+        `;
+    });
+}
+
+// Agregar
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const precio = document.getElementById("precio").value;
+
+    await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, precio })
+    });
+
+    form.reset();
+    obtener();
+});
+
+// Eliminar
+async function eliminar(id) {
+    await fetch(`${API}/${id}`, { method: "DELETE" });
+    obtener();
+}
+
+obtener();
+</script>
+
+</body>
+</html>
